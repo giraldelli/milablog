@@ -7,7 +7,9 @@ import About from './pages/About';
 import Approach from './pages/Approach';
 import Work from './pages/Work';
 import Blog from './pages/Blog';
+import BlogLogin from './pages/BlogLogin';
 import ScrollToTop from './components/ScrollToTop';
+import { AuthProvider } from './lib/authContext';
 
 // Helper component to scroll to top on route change
 const ScrollToTopHelper: React.FC = () => {
@@ -16,6 +18,7 @@ const ScrollToTopHelper: React.FC = () => {
 
 const App: React.FC = () => {
   return (
+    <AuthProvider>
     <Router>
       <ScrollToTopHelper />
       <div className="bg-brand-cream text-brand-brown font-sans min-h-screen relative overflow-x-hidden selection:bg-brand-orange selection:text-white">
@@ -31,12 +34,14 @@ const App: React.FC = () => {
             <Route path="/abordagem" element={<Approach />} />
             <Route path="/trabalho" element={<Work />} />
             <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/login" element={<BlogLogin />} />
           </Routes>
         </main>
         
         <Footer />
       </div>
     </Router>
+    </AuthProvider>
   );
 };
 
