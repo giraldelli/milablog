@@ -34,7 +34,7 @@ const App: React.FC = () => {
             <Route path="/abordagem" element={<Approach />} />
             <Route path="/trabalho" element={<Work />} />
             <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/login" element={<BlogLogin />} />
+            <Route path="/blog/acesso-restrito-mila" element={<BlogLogin />} />
           </Routes>
         </main>
         

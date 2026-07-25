@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { PenLine, Plus, Trash2, Share2, MessageSquare, Heart, Sparkles, Loader2, X, Copy, Check, LogIn, LogOut, Pencil } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { useAuth } from '../lib/authContext';
@@ -15,7 +15,12 @@ interface Post {
 
 const Blog: React.FC = () => {
   const { user, loading: authLoading, signOut } = useAuth();
+  const navigate = useNavigate();
   const [posts, setPosts] = useState<Post[]>([]);
+
+  const executarAcessoSecreto = () => {
+    navigate('/blog/acesso-restrito-mila');
+  };
   const [loading, setLoading] = useState(true);
   const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -239,7 +244,13 @@ const Blog: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div className="space-y-4">
             <span className="font-typewriter text-brand-orange uppercase tracking-widest text-sm block">Pensamentos & Partilhas</span>
-            <h1 className="font-alte text-5xl md:text-6xl text-brand-brown">Diário de Ideias</h1>
+            <h1 
+              className="font-alte text-5xl md:text-6xl text-brand-brown cursor-default select-none"
+              onDoubleClick={executarAcessoSecreto}
+              title="Diário de Ideias"
+            >
+              Diário de Ideias
+            </h1>
             <p className="font-typewriter text-brand-brown/70 max-w-xl">
               Um espaço compartilhado para registrar reflexões e fragmentos do cotidiano sob a lente da Psicologia Histórico-Cultural.
             </p>
@@ -265,15 +276,7 @@ const Blog: React.FC = () => {
                   Sair
                 </button>
               </>
-            ) : (
-              <Link
-                to="/blog/login"
-                className="flex items-center gap-2 text-brand-brown/70 hover:text-brand-orange font-typewriter text-sm px-4 py-2 rounded-full border border-brand-brown/20 hover:border-brand-orange/30 transition-all"
-              >
-                <LogIn size={18} />
-                Área da autora
-              </Link>
-            )}
+            ) : null}
           </div>
         </div>
 
